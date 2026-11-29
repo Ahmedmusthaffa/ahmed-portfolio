@@ -84,9 +84,21 @@ async function handleContactRoutes(req, res, clientIp) {
           return res.end(JSON.stringify({ success: false, error: 'Please provide a valid first name (2-60 characters).' }));
         }
 
+        // Strict Validation: Names must never contain numbers
+        if (/\d/.test(firstName) || (lastName && /\d/.test(lastName))) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          return res.end(JSON.stringify({ success: false, error: 'First name and last name must not contain numbers.' }));
+        }
+
         if (!security.validateEmail(email)) {
           res.writeHead(400, { 'Content-Type': 'application/json' });
           return res.end(JSON.stringify({ success: false, error: 'Please provide a valid email address.' }));
+        }
+
+        // Strict Validation: Phone number must never contain letters or words
+        if (phone && /[a-zA-Z]/.test(phone)) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          return res.end(JSON.stringify({ success: false, error: 'Phone number must not contain letters or words.' }));
         }
 
         if (!description || description.length < 5 || description.length > 5000) {

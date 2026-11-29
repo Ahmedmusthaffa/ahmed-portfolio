@@ -666,23 +666,23 @@
               <input type="text" name="_gotcha" id="contact-gotcha" style="display:none !important;" tabindex="-1" autocomplete="off" aria-hidden="true">
               <div class="form-row">
                 <div class="form-group">
-                  <label class="form-label">First Name *</label>
-                  <input type="text" id="contact-first-name" name="firstName" class="form-input" placeholder="Ahmed" required>
+                  <label class="form-label" for="contact-first-name">First Name *</label>
+                  <input type="text" id="contact-first-name" name="firstName" class="form-input" placeholder="Ahmed" required pattern="^[^\d]+$" title="First name cannot contain numbers" autocomplete="given-name">
                 </div>
                 <div class="form-group">
-                  <label class="form-label">Last Name</label>
-                  <input type="text" id="contact-last-name" name="lastName" class="form-input" placeholder="Musthaffa">
+                  <label class="form-label" for="contact-last-name">Last Name</label>
+                  <input type="text" id="contact-last-name" name="lastName" class="form-input" placeholder="Musthaffa" pattern="^[^\d]*$" title="Last name cannot contain numbers" autocomplete="family-name">
                 </div>
               </div>
 
               <div class="form-group">
-                <label class="form-label">Email Address *</label>
-                <input type="email" id="contact-email" name="email" class="form-input" placeholder="ahmedmusthaffa02@gmail.com" required>
+                <label class="form-label" for="contact-email">Email Address *</label>
+                <input type="email" id="contact-email" name="email" class="form-input" placeholder="ahmedmusthaffa02@gmail.com" required autocomplete="email">
               </div>
 
               <div class="form-group">
-                <label class="form-label">Phone Number</label>
-                <input type="tel" id="contact-phone" name="phone" class="form-input" placeholder="+91 98765 43210">
+                <label class="form-label" for="contact-phone">Phone Number</label>
+                <input type="tel" id="contact-phone" name="phone" class="form-input" placeholder="+91 98765 43210" pattern="^[^a-zA-Z]+$" title="Phone number cannot contain letters or words" autocomplete="tel">
               </div>
 
               <div class="form-group">

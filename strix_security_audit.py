@@ -61,14 +61,15 @@ def test_health():
 # 2. XSS & Payload Sanitization
 def test_xss():
     payload = {
-        'firstName': '<script>alert(1)</script>Ahmed',
+        'firstName': '<script>alert("xss")</script>Ahmed',
         'email': 'ahmed@test.com',
-        'description': '<img src=x onerror=alert(1)> Urgent project inquiry'
+        'description': '<img src=x onerror=alert(1)> Urgent project inquiry',
+        '_timestamp': (time.time() - 10) * 1000
     }
     req = urllib.request.Request(
         f'{BASE_URL}/api/contact',
         data=json.dumps(payload).encode('utf-8'),
-        headers={'Content-Type': 'application/json'}
+        headers={'Content-Type': 'application/json', 'X-Forwarded-For': '198.51.100.91'}
     )
     with urllib.request.urlopen(req) as resp:
         res = json.loads(resp.read().decode('utf-8'))

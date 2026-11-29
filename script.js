@@ -526,6 +526,85 @@
   const successMsg = document.getElementById('form-success-msg');
   const submitBtn = document.getElementById('form-submit-btn');
 
+  // Real-time Input Restraints: Block numbers in name fields and words/letters in phone field
+  const firstNameInput = document.getElementById('contact-first-name');
+  const lastNameInput = document.getElementById('contact-last-name');
+  const phoneInput = document.getElementById('contact-phone');
+
+  // Name fields: Strictly block numbers (0-9)
+  [firstNameInput, lastNameInput].forEach((input) => {
+    if (!input) return;
+
+    input.addEventListener('beforeinput', (e) => {
+      if (e.data && /\d/.test(e.data)) {
+        e.preventDefault();
+      }
+    });
+
+    input.addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      // Disallow 0-9 keys (main keyboard 48-57, numpad 96-105)
+      if ((e.keyCode >= 48 && e.keyCode <= 57) || (e.keyCode >= 96 && e.keyCode <= 105)) {
+        e.preventDefault();
+      }
+    });
+
+    input.addEventListener('input', () => {
+      if (/\d/.test(input.value)) {
+        input.value = input.value.replace(/\d/g, '');
+      }
+    });
+
+    input.addEventListener('paste', (e) => {
+      const pasteText = (e.clipboardData || window.clipboardData)?.getData('text') || '';
+      if (/\d/.test(pasteText)) {
+        e.preventDefault();
+        const sanitized = pasteText.replace(/\d/g, '');
+        const start = input.selectionStart || 0;
+        const end = input.selectionEnd || 0;
+        const current = input.value;
+        input.value = current.slice(0, start) + sanitized + current.slice(end);
+        input.setSelectionRange(start + sanitized.length, start + sanitized.length);
+      }
+    });
+  });
+
+  // Phone field: Strictly block letters and words (a-zA-Z)
+  if (phoneInput) {
+    phoneInput.addEventListener('beforeinput', (e) => {
+      if (e.data && /[a-zA-Z]/.test(e.data)) {
+        e.preventDefault();
+      }
+    });
+
+    phoneInput.addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      // Disallow letter keys (A-Z, a-z: keyCodes 65-90)
+      if (e.keyCode >= 65 && e.keyCode <= 90) {
+        e.preventDefault();
+      }
+    });
+
+    phoneInput.addEventListener('input', () => {
+      if (/[a-zA-Z]/.test(phoneInput.value)) {
+        phoneInput.value = phoneInput.value.replace(/[a-zA-Z]/g, '');
+      }
+    });
+
+    phoneInput.addEventListener('paste', (e) => {
+      const pasteText = (e.clipboardData || window.clipboardData)?.getData('text') || '';
+      if (/[a-zA-Z]/.test(pasteText)) {
+        e.preventDefault();
+        const sanitized = pasteText.replace(/[a-zA-Z]/g, '');
+        const start = phoneInput.selectionStart || 0;
+        const end = phoneInput.selectionEnd || 0;
+        const current = phoneInput.value;
+        phoneInput.value = current.slice(0, start) + sanitized + current.slice(end);
+        phoneInput.setSelectionRange(start + sanitized.length, start + sanitized.length);
+      }
+    });
+  }
+
   if (contactForm) {
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -561,6 +640,16 @@
         _timestamp: pageLoadTime,
         turnstileToken: turnstileToken
       };
+
+      // Client-Side Validation Guards: Ensure no numbers in names and no letters in phone
+      if (/\d/.test(payload.firstName) || /\d/.test(payload.lastName)) {
+        alert('First name and last name must not contain numbers.');
+        return;
+      }
+      if (payload.phone && /[a-zA-Z]/.test(payload.phone)) {
+        alert('Phone number must not contain letters or words.');
+        return;
+      }
 
       const clientName = `${payload.firstName} ${payload.lastName}`.trim() || 'Client';
       const clientEmail = payload.email || 'Not provided';

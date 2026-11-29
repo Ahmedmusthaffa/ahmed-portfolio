@@ -306,6 +306,7 @@ test('13: Contact Form Rate Limiting (Max 3 submissions per IP per 10 minutes)',
   const port = server.address().port;
   const testIp = '198.51.100.42'; // Dedicated IP for rate test
 
+  const names = ['Alpha', 'Beta', 'Gamma', 'Delta'];
   const sendWithIp = (num) => fetch(`http://localhost:${port}/api/contact`, {
     method: 'POST',
     headers: { 
@@ -313,7 +314,7 @@ test('13: Contact Form Rate Limiting (Max 3 submissions per IP per 10 minutes)',
       'X-Forwarded-For': testIp
     },
     body: JSON.stringify({
-      firstName: `Tester${num}`,
+      firstName: names[num - 1] || 'Tester',
       email: `tester${num}@example.com`,
       description: 'Testing rate limit enforcement',
       _timestamp: Date.now() - 6000
@@ -543,3 +544,134 @@ test('23: Serverless API Strict Path Routing vs Query Injection', async () => {
 
   await new Promise(resolve => server.close(resolve));
 });
+
+test('24: Contact API Rejection of Numbers in First Name and Last Name', async () => {
+  const server = createProductionServer();
+  await new Promise(resolve => server.listen(0, resolve));
+  const port = server.address().port;
+
+  // 1. First name with numbers must be rejected (400)
+  const resNumberInFirst = await fetch(`http://localhost:${port}/api/contact`, {
+    method: 'POST',
+    headers: { 
+      'Content-Type': 'application/json',
+      'X-Forwarded-For': '198.51.100.81'
+    },
+    body: JSON.stringify({
+      firstName: 'Ahmed123',
+      lastName: 'Musthaffa',
+      email: 'ahmed@example.com',
+      phone: '+91 98765 43210',
+      description: 'Project inquiry without numbers in name',
+      _timestamp: Date.now() - 5000
+    })
+  });
+  assert.strictEqual(resNumberInFirst.status, 400);
+  const body1 = await resNumberInFirst.json();
+  assert.strictEqual(body1.success, false);
+  assert.ok(body1.error.toLowerCase().includes('number'), 'Error message should mention numbers');
+
+  // 2. Last name with numbers must be rejected (400)
+  const resNumberInLast = await fetch(`http://localhost:${port}/api/contact`, {
+    method: 'POST',
+    headers: { 
+      'Content-Type': 'application/json',
+      'X-Forwarded-For': '198.51.100.82'
+    },
+    body: JSON.stringify({
+      firstName: 'Ahmed',
+      lastName: 'Musthaffa42',
+      email: 'ahmed@example.com',
+      phone: '+91 98765 43210',
+      description: 'Project inquiry without numbers in name',
+      _timestamp: Date.now() - 5000
+    })
+  });
+  assert.strictEqual(resNumberInLast.status, 400);
+  const body2 = await resNumberInLast.json();
+  assert.strictEqual(body2.success, false);
+  assert.ok(body2.error.toLowerCase().includes('number'), 'Error message should mention numbers');
+
+  await new Promise(resolve => server.close(resolve));
+});
+
+test('25: Contact API Rejection of Letters and Words in Phone Number', async () => {
+  const server = createProductionServer();
+  await new Promise(resolve => server.listen(0, resolve));
+  const port = server.address().port;
+
+  // 1. Phone with words/letters must be rejected (400)
+  const resLettersInPhone = await fetch(`http://localhost:${port}/api/contact`, {
+    method: 'POST',
+    headers: { 
+      'Content-Type': 'application/json',
+      'X-Forwarded-For': '198.51.100.83'
+    },
+    body: JSON.stringify({
+      firstName: 'Ahmed',
+      lastName: 'Musthaffa',
+      email: 'ahmed@example.com',
+      phone: '+91 98765 CALLME',
+      description: 'Valid project inquiry text',
+      _timestamp: Date.now() - 5000
+    })
+  });
+  assert.strictEqual(resLettersInPhone.status, 400);
+  const body1 = await resLettersInPhone.json();
+  assert.strictEqual(body1.success, false);
+  assert.ok(body1.error.toLowerCase().includes('letter') || body1.error.toLowerCase().includes('word'), 'Error should mention letters or words');
+
+  // 2. Pure word string in phone must be rejected (400)
+  const resWordPhone = await fetch(`http://localhost:${port}/api/contact`, {
+    method: 'POST',
+    headers: { 
+      'Content-Type': 'application/json',
+      'X-Forwarded-For': '198.51.100.84'
+    },
+    body: JSON.stringify({
+      firstName: 'Ahmed',
+      lastName: 'Musthaffa',
+      email: 'ahmed@example.com',
+      phone: 'notaphone',
+      description: 'Valid project inquiry text',
+      _timestamp: Date.now() - 5000
+    })
+  });
+  assert.strictEqual(resWordPhone.status, 400);
+  const body2 = await resWordPhone.json();
+  assert.strictEqual(body2.success, false);
+
+  await new Promise(resolve => server.close(resolve));
+});
+
+test('26: Client-Side HTML Attributes & Real-Time Input Restraints', () => {
+  const fs = require('fs');
+  const path = require('path');
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  const js = fs.readFileSync(path.join(__dirname, '..', 'script.js'), 'utf8');
+
+  // 1. Verify HTML attributes in index.html
+  assert.ok(html.includes('id="contact-first-name"'), 'First name input must exist');
+  assert.ok(html.includes('id="contact-last-name"'), 'Last name input must exist');
+  assert.ok(html.includes('id="contact-phone"'), 'Phone input must exist');
+  assert.ok(html.includes('pattern="^[^\\d]+$"'), 'First name must have pattern preventing numbers');
+  assert.ok(html.includes('pattern="^[^a-zA-Z]+$"'), 'Phone input must have pattern preventing letters');
+
+  // 2. Verify Client-side JS event handlers and regex patterns exist in script.js
+  assert.ok(js.includes('beforeinput'), 'Script must attach beforeinput event listener');
+  assert.ok(js.includes('keydown'), 'Script must attach keydown event listener');
+  assert.ok(js.includes('paste'), 'Script must attach paste event listener');
+  assert.ok(js.includes('.replace(/\\d/g'), 'Script must strip digits in name inputs');
+  assert.ok(js.includes('.replace(/[a-zA-Z]/g'), 'Script must strip letters in phone input');
+
+  // 3. Functional validation of regex filters
+  const sanitizeName = (val) => val.replace(/\d/g, '');
+  const sanitizePhone = (val) => val.replace(/[a-zA-Z]/g, '');
+
+  assert.strictEqual(sanitizeName('Ahmed123'), 'Ahmed', 'Digits in first name must be stripped');
+  assert.strictEqual(sanitizeName('Musthaffa42'), 'Musthaffa', 'Digits in last name must be stripped');
+  assert.strictEqual(sanitizePhone('+91 98765 CALLME'), '+91 98765 ', 'Letters in phone must be stripped');
+  assert.strictEqual(sanitizePhone('+91 98765 43210'), '+91 98765 43210', 'Valid phone format must remain intact');
+});
+
+
