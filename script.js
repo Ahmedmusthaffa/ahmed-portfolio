@@ -238,11 +238,11 @@
     }
   }
 
-  // Smooth Canvas Resizing without DPR memory bloat
+  // Smooth Canvas Resizing without DPR memory bloat (Locked 60-120fps)
   function resizeCanvas() {
     updateScrollMetrics();
-    // Use 1.0 DPR on mobile to eliminate GPU memory lag and guarantee locked 60-120fps
-    const dpr = window.innerWidth <= 768 ? 1.0 : Math.min(window.devicePixelRatio || 1, 1.5);
+    // Cap at 1.0 DPR across all screens to eliminate GPU fill-rate lag and guarantee zero stutter
+    const dpr = 1.0;
     
     canvas.width = Math.round(cachedWinW * dpr);
     canvas.height = Math.round(cachedWinH * dpr);
@@ -250,7 +250,7 @@
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.scale(dpr, dpr);
     ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = 'medium';
+    ctx.imageSmoothingQuality = 'low';
     
     lastDrawnSource = null;
     lastDrawnFrameIndex = -1;
@@ -300,13 +300,13 @@
 
   if (hasLenis) {
     lenis = new window.Lenis({
-      duration: 1.0,
+      duration: 0.5,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
       gestureOrientation: 'vertical',
       smoothWheel: true,
-      wheelMultiplier: 1.0,
-      touchMultiplier: 1.0,
+      wheelMultiplier: 1.15,
+      touchMultiplier: 1.15,
       syncTouch: true,
       infinite: false,
     });

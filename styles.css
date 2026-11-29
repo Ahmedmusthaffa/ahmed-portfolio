@@ -6,9 +6,11 @@
 
 :root {
   --font-primary: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
-  --color-accent: #ff4d29;
-  --color-accent-hover: #ff603d;
-  --color-bg-dark: #000000;
+  --color-accent: #6B3543;
+  --color-accent-hover: #8E3E52;
+  --color-contrast: #7EA082;
+  --color-contrast-hover: #9DBAA1;
+  --color-bg-dark: #12080B;
   --color-text-main: #ffffff;
   --color-text-muted: rgba(255, 255, 255, 0.75);
 }
@@ -179,11 +181,11 @@ body {
 }
 
 .who-social-pill:hover, .who-social-pill:active {
-  background: #ccff00;
-  color: #000000;
-  border-color: #ccff00;
+  background: #7EA082;
+  color: #0c140e;
+  border-color: #7EA082;
   transform: translateY(-2px);
-  box-shadow: 0 0 16px rgba(204, 255, 0, 0.5);
+  box-shadow: 0 0 16px rgba(126, 160, 130, 0.5);
 }
 
 .round-code-badge {
@@ -194,12 +196,12 @@ body {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: #ccff00;
-  color: #000000;
+  background: #7EA082;
+  color: #0c140e;
   font-family: monospace, var(--font-primary);
   font-size: 1.05rem;
   font-weight: 800;
-  box-shadow: 0 0 20px rgba(204, 255, 0, 0.5), 0 4px 12px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 0 20px rgba(126, 160, 130, 0.5), 0 4px 12px rgba(0, 0, 0, 0.4);
   transition: transform 0.15s ease-out, box-shadow 0.25s ease, background-color 0.25s ease;
   cursor: pointer;
   user-select: none;
@@ -212,7 +214,7 @@ body {
   position: absolute;
   inset: -4px;
   border-radius: 50%;
-  border: 1.5px solid rgba(204, 255, 0, 0.7);
+  border: 1.5px solid rgba(126, 160, 130, 0.7);
   opacity: 0;
   transform: scale(0.85);
   pointer-events: none;
@@ -244,17 +246,17 @@ body {
 
 .round-code-badge.morphing {
   transform: scale(1.16) rotate(12deg);
-  box-shadow: 0 0 35px rgba(204, 255, 0, 0.95), 0 0 60px rgba(204, 255, 0, 0.5);
+  box-shadow: 0 0 35px rgba(126, 160, 130, 0.95), 0 0 60px rgba(126, 160, 130, 0.5);
 }
 
 .spark-particle {
   position: absolute;
   width: 5px;
   height: 5px;
-  background: #ccff00;
+  background: #7EA082;
   border-radius: 50%;
   pointer-events: none;
-  box-shadow: 0 0 8px #ccff00;
+  box-shadow: 0 0 8px #7EA082;
   z-index: 25;
   animation: sparkAnim 0.7s cubic-bezier(0.25, 1, 0.5, 1) forwards;
 }
@@ -275,16 +277,15 @@ body {
   top: 125%;
   right: 0;
   white-space: nowrap;
-  background: rgba(0, 0, 0, 0.88);
-  border: 1px solid rgba(204, 255, 0, 0.4);
-  color: #ccff00;
+  background: rgba(24, 35, 29, 0.95);
+  border: 1px solid rgba(126, 160, 130, 0.4);
+  color: #9DBAA1;
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   padding: 0.35rem 0.8rem;
   border-radius: 20px;
-  background: rgba(14, 15, 18, 0.95);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.8), 0 0 12px rgba(204, 255, 0, 0.2);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.8), 0 0 12px rgba(126, 160, 130, 0.2);
   opacity: 0;
   transform: translateY(-6px) scale(0.92);
   transition: opacity 0.25s ease, transform 0.25s ease;
@@ -416,21 +417,23 @@ body {
   align-items: center;
   gap: 0.75rem;
   padding: 0.85rem 1.8rem;
-  background: #ccff00;
-  color: #000000;
+  background: #6B3543;
+  color: #FFFFFF;
+  border: 1px solid #8E3E52;
   border-radius: 12px;
-  font-weight: 800;
+  font-weight: 700;
   font-size: 0.95rem;
   text-decoration: none;
-  box-shadow: 0 4px 20px rgba(204, 255, 0, 0.4), 0 2px 10px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 4px 16px rgba(107, 53, 67, 0.4), 0 2px 10px rgba(0, 0, 0, 0.8);
   transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
   white-space: nowrap;
 }
 
 .download-resume-btn:hover {
-  background: #ffffff;
+  background: #8E3E52;
+  color: #FFFFFF;
   transform: translateY(-3px);
-  box-shadow: 0 8px 28px rgba(204, 255, 0, 0.6), 0 4px 14px rgba(0, 0, 0, 0.9);
+  box-shadow: 0 8px 24px rgba(142, 62, 82, 0.6), 0 4px 14px rgba(0, 0, 0, 0.9);
 }
 
 .hero-contact-btn {
@@ -438,11 +441,23 @@ body {
   align-items: center;
   gap: 0.6rem;
   padding: 0.85rem 1.6rem;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #ffffff;
+  background: rgba(88, 103, 89, 0.15);
+  border: 1px solid #7EA082;
+  color: #7EA082;
   border-radius: 12px;
   font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.hero-contact-btn:hover {
+  background: #7EA082;
+  color: #0c140e;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(126, 160, 130, 0.4);
+}
   font-size: 0.95rem;
   text-decoration: none;
   background: rgba(14, 15, 18, 0.7);
@@ -451,9 +466,9 @@ body {
 }
 
 .hero-contact-btn:hover {
-  background: rgba(204, 255, 0, 0.15);
-  border-color: #ccff00;
-  color: #ccff00;
+  background: rgba(126, 160, 130, 0.15);
+  border-color: #7EA082;
+  color: #7EA082;
   transform: translateY(-3px);
 }
 
@@ -518,13 +533,13 @@ body {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  border: 1px solid #ccff00;
+  border: 1px solid #7EA082;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #ccff00;
-  background: rgba(204, 255, 0, 0.08);
-  box-shadow: 0 0 14px rgba(204, 255, 0, 0.25);
+  color: #7EA082;
+  background: rgba(126, 160, 130, 0.08);
+  box-shadow: 0 0 14px rgba(126, 160, 130, 0.25);
   margin-bottom: 0.2rem;
 }
 
@@ -748,10 +763,10 @@ body {
 .who-tag {
   font-size: 0.85rem;
   font-weight: 700;
-  color: #ccff00;
+  color: #7EA082;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  text-shadow: 0 0 12px rgba(204, 255, 0, 0.4);
+  text-shadow: 0 0 12px rgba(126, 160, 130, 0.4);
   text-align: center;
 }
 
@@ -770,19 +785,19 @@ body {
   margin: 0;
   text-align: center;
   white-space: nowrap;
-  text-shadow: 0 0 24px rgba(255, 255, 255, 0.45), 0 0 50px rgba(204, 255, 0, 0.2), 0 4px 16px rgba(0, 0, 0, 0.9);
+  text-shadow: 0 0 24px rgba(255, 255, 255, 0.45), 0 0 50px rgba(126, 160, 130, 0.2), 0 4px 16px rgba(0, 0, 0, 0.9);
 }
 
 .who-am-i-name {
   font-size: clamp(1.6rem, 2.8vw, 2.2rem);
   font-weight: 800;
-  color: #ccff00;
+  color: #7EA082;
   letter-spacing: 0.05em;
   text-align: center;
   width: 100%;
   margin-top: 0.2rem;
   margin-bottom: 0.8rem;
-  text-shadow: 0 0 20px rgba(204, 255, 0, 0.55), 0 2px 10px rgba(0, 0, 0, 0.9);
+  text-shadow: 0 0 20px rgba(126, 160, 130, 0.55), 0 2px 10px rgba(0, 0, 0, 0.9);
 }
 
 .who-highlights-list {
@@ -816,7 +831,7 @@ body {
   flex-direction: column;
   gap: 1.5rem;
   padding-left: 2rem;
-  border-left: 2px solid rgba(204, 255, 0, 0.4);
+  border-left: 2px solid rgba(126, 160, 130, 0.4);
   text-align: left;
 }
 
@@ -858,7 +873,7 @@ body {
 .showcase-tag {
   font-size: 0.82rem;
   font-weight: 700;
-  color: #ccff00;
+  color: #7EA082;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -1010,10 +1025,10 @@ body {
 .what-tag {
   font-size: 0.85rem;
   font-weight: 700;
-  color: #ccff00;
+  color: #7EA082;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  text-shadow: 0 0 12px rgba(204, 255, 0, 0.4);
+  text-shadow: 0 0 12px rgba(126, 160, 130, 0.4);
 }
 
 .what-title {
@@ -1044,11 +1059,11 @@ body {
 
 .what-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(204, 255, 0, 0.45);
+  border-color: rgba(126, 160, 130, 0.45);
 }
 
 .what-icon {
-  color: #ccff00;
+  color: #7EA082;
   margin-bottom: 0.2rem;
   display: flex;
   align-items: center;
@@ -1097,7 +1112,7 @@ body {
 
 .work-together-btn {
   padding: 0.9rem 2.4rem;
-  background: #ccff00;
+  background: #7EA082;
   color: #000000;
   border-radius: 12px;
   font-weight: 800;
@@ -1141,12 +1156,12 @@ body {
 .bolt-icon {
   display: inline-flex;
   vertical-align: middle;
-  color: #ccff00;
+  color: #7EA082;
   margin: 0 -2px;
 }
 
 .dot-accent {
-  color: #ccff00;
+  color: #7EA082;
 }
 
 .launch-nav-columns {
@@ -1271,9 +1286,9 @@ body {
 }
 
 .form-input:focus, .form-textarea:focus {
-  border-color: #ccff00;
+  border-color: #7EA082;
   background: rgba(0, 0, 0, 0.6);
-  box-shadow: 0 0 14px rgba(204, 255, 0, 0.35);
+  box-shadow: 0 0 14px rgba(126, 160, 130, 0.35);
 }
 
 .form-input::placeholder, .form-textarea::placeholder {
@@ -1295,7 +1310,7 @@ body {
   padding: 0.95rem 1.4rem;
   background: #ffffff;
   color: #000000;
-  border: 1.5px solid #ccff00;
+  border: 1.5px solid #7EA082;
   border-radius: 12px;
   font-size: 0.95rem;
   font-weight: 700;
@@ -1311,10 +1326,10 @@ body {
 
 .form-success-msg {
   padding: 0.8rem 1rem;
-  background: rgba(204, 255, 0, 0.1);
-  border: 1px solid #ccff00;
+  background: rgba(126, 160, 130, 0.1);
+  border: 1px solid #7EA082;
   border-radius: 8px;
-  color: #ccff00;
+  color: #7EA082;
   font-size: 0.85rem;
   font-weight: 600;
   text-align: center;
@@ -1337,7 +1352,7 @@ body {
 }
 
 .contact-email:hover {
-  color: #ccff00;
+  color: #7EA082;
 }
 
 .social-icon-row {
@@ -1361,9 +1376,9 @@ body {
 }
 
 .social-icon-btn:hover {
-  background: #ccff00;
+  background: #7EA082;
   color: #000000;
-  border-color: #ccff00;
+  border-color: #7EA082;
   transform: translateY(-2px);
 }
 
@@ -1389,7 +1404,7 @@ body {
 }
 
 .footer-logo-badge {
-  background: #ccff00;
+  background: #7EA082;
   color: #000000;
   width: 22px;
   height: 22px;
@@ -1511,7 +1526,7 @@ body {
   .hero-subtitle {
     font-size: 1.05rem !important;
     font-weight: 700 !important;
-    color: #ccff00 !important;
+    color: #7EA082 !important;
     text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95), 0 0 20px rgba(0, 0, 0, 0.9) !important;
     margin-bottom: 0.25rem !important;
   }
@@ -1537,14 +1552,14 @@ body {
     flex: 0 0 auto !important;
     min-width: 135px !important;
     min-height: 46px !important;
-    background: #ccff00 !important;
+    background: #7EA082 !important;
     color: #000000 !important;
     font-weight: 700 !important;
     font-size: 0.88rem !important;
     padding: 0.7rem 1.25rem !important;
     border-radius: 9999px !important;
     text-decoration: none !important;
-    box-shadow: 0 4px 16px rgba(204, 255, 0, 0.35) !important;
+    box-shadow: 0 4px 16px rgba(126, 160, 130, 0.35) !important;
     transition: transform 0.2s ease !important;
   }
   .hero-mobile-btn-secondary {
@@ -1771,7 +1786,7 @@ body {
     min-height: 44px !important;
   }
   .dock-item:hover, .dock-item.active {
-    color: #ccff00 !important;
+    color: #7EA082 !important;
   }
   .dock-item svg {
     transition: transform 0.2s ease !important;
@@ -1805,5 +1820,14 @@ body {
     padding: 4px 6px !important;
     min-width: 42px !important;
     font-size: 0.62rem !important;
+  }
+}
+
+/* Responsive Face Clearance for Enterprise Projects Section */
+@media (min-width: 1024px) {
+  .projects-face-clear {
+    max-width: 58% !important;
+    margin-right: auto !important;
+    margin-left: 0 !important;
   }
 }

@@ -46,14 +46,10 @@ async function handleContactRoutes(req, res, clientIp) {
           }
         }
 
-        // Cloudflare Turnstile Bot Defense Verification
+        // Cloudflare Turnstile Bot Defense Verification (Verifies if token provided)
         const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
         const turnstileToken = payload.turnstileToken || payload['cf-turnstile-response'];
-        if (turnstileSecret && config.nodeEnv === 'production') {
-          if (!turnstileToken) {
-            res.writeHead(400, { 'Content-Type': 'application/json' });
-            return res.end(JSON.stringify({ success: false, error: 'Security challenge response missing. Please try again.' }));
-          }
+        if (turnstileSecret && turnstileToken && config.nodeEnv === 'production') {
           try {
             const verifyRes = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
               method: 'POST',
