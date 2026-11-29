@@ -85,7 +85,7 @@ body {
 }
 
 .loader-text span {
-  color: var(--color-accent);
+  color: #E890A0;
   font-weight: 700;
 }
 
@@ -424,7 +424,7 @@ body {
   font-weight: 700;
   font-size: 0.95rem;
   text-decoration: none;
-  box-shadow: 0 4px 16px rgba(107, 53, 67, 0.4), 0 2px 10px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
   transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
   white-space: nowrap;
 }
@@ -433,7 +433,7 @@ body {
   background: #8E3E52;
   color: #FFFFFF;
   transform: translateY(-3px);
-  box-shadow: 0 8px 24px rgba(142, 62, 82, 0.6), 0 4px 14px rgba(0, 0, 0, 0.9);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
 }
 
 .hero-contact-btn {
@@ -453,23 +453,11 @@ body {
 }
 
 .hero-contact-btn:hover {
-  background: #7EA082;
-  color: #0c140e;
-  transform: translateY(-3px);
-  box-shadow: 0 8px 24px rgba(126, 160, 130, 0.4);
-}
-  font-size: 0.95rem;
-  text-decoration: none;
-  background: rgba(14, 15, 18, 0.7);
-  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
-  white-space: nowrap;
-}
-
-.hero-contact-btn:hover {
   background: rgba(126, 160, 130, 0.15);
   border-color: #7EA082;
   color: #7EA082;
   transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
 }
 
 .who-cv-action {
@@ -766,7 +754,7 @@ body {
   color: #7EA082;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  text-shadow: 0 0 12px rgba(126, 160, 130, 0.4);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
   text-align: center;
 }
 
@@ -785,7 +773,7 @@ body {
   margin: 0;
   text-align: center;
   white-space: nowrap;
-  text-shadow: 0 0 24px rgba(255, 255, 255, 0.45), 0 0 50px rgba(126, 160, 130, 0.2), 0 4px 16px rgba(0, 0, 0, 0.9);
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.95);
 }
 
 .who-am-i-name {
@@ -797,7 +785,7 @@ body {
   width: 100%;
   margin-top: 0.2rem;
   margin-bottom: 0.8rem;
-  text-shadow: 0 0 20px rgba(126, 160, 130, 0.55), 0 2px 10px rgba(0, 0, 0, 0.9);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
 }
 
 .who-highlights-list {
@@ -830,8 +818,10 @@ body {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  padding-left: 2rem;
-  border-left: 2px solid rgba(126, 160, 130, 0.4);
+  padding: 1.5rem 1.8rem;
+  background: rgba(42, 16, 22, 0.4);
+  border: 1px solid rgba(126, 160, 130, 0.3);
+  border-radius: 12px;
   text-align: left;
 }
 
@@ -884,7 +874,7 @@ body {
   color: #ffffff;
   margin: 0;
   letter-spacing: 0.02em;
-  text-shadow: 0 0 20px rgba(255, 255, 255, 0.35), 0 2px 10px rgba(0, 0, 0, 0.9);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
 }
 
 .skills-visual-grid {
@@ -1029,7 +1019,7 @@ body {
   color: #7EA082;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  text-shadow: 0 0 12px rgba(126, 160, 130, 0.4);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
 }
 
 .what-title {
@@ -1560,7 +1550,7 @@ body {
     padding: 0.7rem 1.25rem !important;
     border-radius: 9999px !important;
     text-decoration: none !important;
-    box-shadow: 0 4px 16px rgba(126, 160, 130, 0.35) !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5) !important;
     transition: transform 0.2s ease !important;
   }
   .hero-mobile-btn-secondary {
@@ -1661,7 +1651,7 @@ body {
     width: 100% !important;
   }
   .who-story-card {
-    padding-left: 0 !important;
+    padding: 1.2rem 1.4rem !important;
     line-height: 1.65 !important;
     font-size: 0.95rem !important;
     color: rgba(255, 255, 255, 0.88) !important;
@@ -1778,7 +1768,7 @@ body {
     gap: 3px !important;
     color: rgba(255, 255, 255, 0.65) !important;
     text-decoration: none !important;
-    font-size: 0.66rem !important;
+    font-size: 0.72rem !important;
     font-weight: 600 !important;
     padding: 5px 8px !important;
     border-radius: 12px !important;
@@ -1820,7 +1810,7 @@ body {
   .dock-item {
     padding: 4px 6px !important;
     min-width: 42px !important;
-    font-size: 0.62rem !important;
+    font-size: 0.72rem !important;
   }
 }
 
@@ -1908,7 +1898,7 @@ body {
   background: #6B3543;
   border-color: #E890A0;
   color: #FFFFFF;
-  box-shadow: 0 4px 16px rgba(107, 53, 67, 0.5);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
 }
 
 /* Balanced 3-Column Centered Projects Grid with Face Clearance */
@@ -1940,7 +1930,7 @@ body {
 
 .what-card:hover {
   border-color: rgba(232, 144, 160, 0.55) !important;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), 0 0 20px rgba(107, 53, 67, 0.25);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.7);
 }
 
 /* Interactive Specular Glare Layer on Cards */
@@ -1977,7 +1967,7 @@ body {
   font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.6), 0 0 12px rgba(107, 53, 67, 0.3);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.7);
   transition: all 0.25s ease;
   user-select: none;
 }
