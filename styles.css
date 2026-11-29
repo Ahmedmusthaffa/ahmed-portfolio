@@ -962,9 +962,9 @@ body {
 }
 
 .badge-yellow {
-  border: 2.5px solid #f7df1e;
-  color: #f7df1e;
-  box-shadow: 0 0 14px rgba(247, 223, 30, 0.4);
+  border: 2.5px solid #E890A0;
+  color: #E890A0;
+  box-shadow: 0 0 14px rgba(232, 144, 160, 0.4);
 }
 
 .badge-green {
@@ -986,9 +986,9 @@ body {
 }
 
 .badge-gold {
-  border: 2.5px solid #ffbb00;
-  color: #ffd147;
-  box-shadow: 0 0 14px rgba(255, 187, 0, 0.4);
+  border: 2.5px solid #DEA295;
+  color: #DEA295;
+  box-shadow: 0 0 14px rgba(222, 162, 149, 0.4);
 }
 
 .badge-white {
@@ -1823,11 +1823,312 @@ body {
   }
 }
 
-/* Responsive Face Clearance for Enterprise Projects Section */
-@media (min-width: 1024px) {
-  .projects-face-clear {
-    max-width: 58% !important;
-    margin-right: auto !important;
-    margin-left: 0 !important;
+/* =================================================================
+   ✨ JOYFUL & PLAYFUL INTERACTIVE DESIGN SUITE
+   ================================================================= */
+
+/* Centered & Balanced Projects Section with Upper Face Clearance */
+.projects-section {
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding-top: 1.5rem !important;
+  position: relative;
+  z-index: 6;
+}
+
+/* Projects Section Split Header - Face 100% Unobstructed in Center */
+.projects-header-split {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+  width: 100%;
+  margin-bottom: 2.2rem;
+}
+
+.projects-header-left {
+  max-width: 460px;
+  text-align: left;
+}
+
+.projects-header-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.6rem;
+  max-width: 460px;
+}
+
+@media (max-width: 900px) {
+  .projects-header-split {
+    flex-direction: column;
+    align-items: flex-start;
   }
+  .projects-header-right {
+    align-items: flex-start;
+  }
+}
+
+/* Playful Filter Bar */
+.project-filter-bar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 1.5rem auto 2.5rem auto;
+}
+
+.filter-pill {
+  padding: 8px 18px;
+  border-radius: 9999px;
+  background: rgba(28, 12, 16, 0.6);
+  border: 1px solid rgba(126, 54, 72, 0.35);
+  color: #D1BFC4;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.filter-pill:hover {
+  background: rgba(107, 53, 67, 0.5);
+  border-color: #E890A0;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+.filter-pill.active {
+  background: #6B3543;
+  border-color: #E890A0;
+  color: #FFFFFF;
+  box-shadow: 0 4px 16px rgba(107, 53, 67, 0.5);
+}
+
+/* Balanced 3-Column Centered Projects Grid with Face Clearance */
+.projects-grid-centered {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 1.8rem;
+  width: 100%;
+  perspective: 1200px;
+  margin-top: 38vh;
+}
+
+/* Sheer Frosted Glass Cards with 3D Tilt support */
+.what-card {
+  position: relative;
+  background: rgba(22, 9, 14, 0.38) !important;
+  border: 1px solid rgba(232, 144, 160, 0.22) !important;
+  backdrop-filter: blur(8px) !important;
+  border-radius: 20px;
+  padding: 2rem 1.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+  overflow: hidden;
+}
+
+.what-card:hover {
+  border-color: rgba(232, 144, 160, 0.55) !important;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), 0 0 20px rgba(107, 53, 67, 0.25);
+}
+
+/* Interactive Specular Glare Layer on Cards */
+.card-glass-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.12) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 2;
+  border-radius: inherit;
+}
+
+.what-card:hover .card-glass-sheen {
+  opacity: 1;
+}
+
+/* Floating Audio Soundboard Toggle */
+.sound-toggle-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  background: rgba(26, 11, 16, 0.85);
+  border: 1.5px solid rgba(232, 144, 160, 0.4);
+  backdrop-filter: blur(12px);
+  color: #F8F4F5;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.6), 0 0 12px rgba(107, 53, 67, 0.3);
+  transition: all 0.25s ease;
+  user-select: none;
+}
+
+.sound-toggle-btn:hover {
+  background: #6B3543;
+  border-color: #E890A0;
+  transform: translateY(-2px) scale(1.04);
+}
+
+.sound-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #7EA082;
+  box-shadow: 0 0 8px #7EA082;
+}
+
+.sound-dot.muted {
+  background: #888888;
+  box-shadow: none;
+}
+
+/* Click Sparkle Particles */
+.click-spark-particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 10000;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: sparkBurst 0.7s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes sparkBurst {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0);
+    opacity: 0;
+  }
+}
+
+/* Interactive Command Center / Easter Egg HUD Modal */
+.hud-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 4, 6, 0.85);
+  backdrop-filter: blur(16px);
+  z-index: 10001;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.hud-modal-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.hud-panel {
+  background: rgba(28, 12, 17, 0.95);
+  border: 1.5px solid rgba(232, 144, 160, 0.4);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(107, 53, 67, 0.4);
+  border-radius: 20px;
+  width: 100%;
+  max-width: 580px;
+  padding: 28px;
+  transform: scale(0.92) translateY(20px);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  color: #FFFFFF;
+}
+
+.hud-modal-backdrop.open .hud-panel {
+  transform: scale(1) translateY(0);
+}
+
+.hud-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hud-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #E890A0;
+}
+
+.hud-close-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #FFFFFF;
+  border-radius: 8px;
+  padding: 4px 10px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.hud-close-btn:hover {
+  background: #6B3543;
+}
+
+.hud-action-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hud-action-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #F8F4F5;
+  text-decoration: none;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.hud-action-item:hover {
+  background: rgba(107, 53, 67, 0.4);
+  border-color: #E890A0;
+  transform: translateX(4px);
+}
+
+.hud-key-hint {
+  font-size: 0.72rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #A0B2A4;
+  font-family: monospace;
 }

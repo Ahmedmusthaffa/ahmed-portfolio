@@ -87,34 +87,34 @@ class MailerService {
 
     // 1. Owner Email Notification
     const ownerHtml = `
-      <div style="font-family: 'Segoe UI', arial, sans-serif; background: #0e0f12; color: #e0e0e0; padding: 30px; border-radius: 12px; max-width: 600px; margin: 0 auto; border: 1px solid #2c304d;">
-        <h2 style="color: #ccff00; margin-top: 0; border-bottom: 1px solid #2c304d; padding-bottom: 12px;">⚡ New Lead - Ahmed Portfolio</h2>
+      <div style="font-family: 'Segoe UI', arial, sans-serif; background: #12080B; color: #F8F4F5; padding: 30px; border-radius: 12px; max-width: 600px; margin: 0 auto; border: 1px solid rgba(232, 144, 160, 0.3);">
+        <h2 style="color: #E890A0; margin-top: 0; border-bottom: 1px solid rgba(232, 144, 160, 0.2); padding-bottom: 12px;">⚡ New Lead - Ahmed Portfolio</h2>
         <p style="font-size: 15px;">You received a new project inquiry from <strong style="color: #ffffff;">${clientName}</strong>:</p>
         <table style="width: 100%; border-collapse: collapse; margin: 18px 0;">
-          <tr><td style="padding: 8px; color: #999;">Email:</td><td style="padding: 8px; color: #fff;"><a href="mailto:${submission.email}" style="color: #ccff00;">${submission.email}</a></td></tr>
-          <tr><td style="padding: 8px; color: #999;">Phone:</td><td style="padding: 8px; color: #fff;">${submission.phone || 'N/A'}</td></tr>
-          <tr><td style="padding: 8px; color: #999;">Date:</td><td style="padding: 8px; color: #fff;">${new Date().toUTCString()}</td></tr>
+          <tr><td style="padding: 8px; color: #B2C5B5;">Email:</td><td style="padding: 8px; color: #fff;"><a href="mailto:${submission.email}" style="color: #E890A0;">${submission.email}</a></td></tr>
+          <tr><td style="padding: 8px; color: #B2C5B5;">Phone:</td><td style="padding: 8px; color: #fff;">${submission.phone || 'N/A'}</td></tr>
+          <tr><td style="padding: 8px; color: #B2C5B5;">Date:</td><td style="padding: 8px; color: #fff;">${new Date().toUTCString()}</td></tr>
         </table>
-        <div style="background: #171924; padding: 16px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #ccff00;">
+        <div style="background: rgba(42, 16, 22, 0.85); padding: 16px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #E890A0;">
           <p style="margin: 0; color: #ffffff; line-height: 1.6;">${submission.description}</p>
         </div>
-        <a href="mailto:${submission.email}?subject=Re:%20Your%20Project%20Inquiry%20-%20Ahmed" style="display: inline-block; background: #ccff00; color: #000; padding: 12px 24px; border-radius: 6px; text-decoration: none; font-weight: 700; margin-top: 16px;">Reply to Client</a>
+        <a href="mailto:${submission.email}?subject=Re:%20Your%20Project%20Inquiry%20-%20Ahmed" style="display: inline-block; background: #E890A0; color: #1C0C11; padding: 12px 24px; border-radius: 6px; text-decoration: none; font-weight: 700; margin-top: 16px;">Reply to Client</a>
       </div>
     `;
 
     // 2. Client Autoresponder
     const clientHtml = `
-      <div style="font-family: 'Segoe UI', arial, sans-serif; background: #0e0f12; color: #e0e0e0; padding: 30px; border-radius: 12px; max-width: 600px; margin: 0 auto; border: 1px solid #2c304d;">
-        <h2 style="color: #ccff00; margin-top: 0;">Thank You for Reaching Out!</h2>
+      <div style="font-family: 'Segoe UI', arial, sans-serif; background: #12080B; color: #F8F4F5; padding: 30px; border-radius: 12px; max-width: 600px; margin: 0 auto; border: 1px solid rgba(232, 144, 160, 0.3);">
+        <h2 style="color: #E890A0; margin-top: 0;">Thank You for Reaching Out!</h2>
         <p>Hi <strong>${clientName}</strong>,</p>
-        <p>I have received your project message and will review your requirements shortly. I will get back to you within <strong style="color: #ccff00;">24 hours</strong>.</p>
-        <div style="background: #171924; padding: 14px; border-radius: 6px; margin: 20px 0;">
-          <em style="color: #aaa;">"${submission.description}..."</em>
+        <p>I have received your project message and will review your requirements shortly. I will get back to you within <strong style="color: #E890A0;">24 hours</strong>.</p>
+        <div style="background: rgba(42, 16, 22, 0.85); padding: 14px; border-radius: 6px; margin: 20px 0;">
+          <em style="color: #DEA295;">"${submission.description}..."</em>
         </div>
-        <p style="margin-top: 20px; border-top: 1px solid #2c304d; padding-top: 16px;">
+        <p style="margin-top: 20px; border-top: 1px solid rgba(232, 144, 160, 0.2); padding-top: 16px;">
           Best regards,<br>
           <strong style="color: #ffffff;">Ahmed Musthaffa</strong><br>
-          <span style="color: #ccff00; font-size: 13px;">Full Stack Developer</span>
+          <span style="color: #7EA082; font-size: 13px; font-weight: 600;">Full Stack Developer</span>
         </p>
       </div>
     `;

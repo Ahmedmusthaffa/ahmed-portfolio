@@ -505,18 +505,35 @@
       </div>
     </section>
 
-    <!-- Featured Enterprise Projects & Systems Section (Clear Face on Right) -->
-    <section id="projects" class="projects-section" style="width: 100%; margin-top: 6rem;">
-      <div class="what-header" style="max-width: 65%;">
-        <span class="what-tag" style="color: #7EA082;">🚀 Systems &amp; Code</span>
-        <h2 class="what-title">Featured Enterprise Projects</h2>
+    <!-- Featured Enterprise Projects & Systems Section (Face-Clear Split Header & Balanced 3-Column Grid) -->
+    <section id="projects" class="projects-section">
+      <div class="projects-header-split">
+        <div class="projects-header-left">
+          <span class="what-tag" style="color: #E890A0; background: rgba(126, 54, 72, 0.25); border-color: rgba(232, 144, 160, 0.35);">🚀 Systems &amp; Code</span>
+          <h2 class="what-title" style="margin-top: 0.5rem; font-size: 2.2rem; line-height: 1.15;">Featured Enterprise Projects</h2>
+          <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.95rem; margin-top: 0.5rem; line-height: 1.5;">
+            Production-grade architectures engineered for sub-300ms latency, zero privilege escalation, and high concurrency.
+          </p>
+        </div>
+
+        <!-- Playful Interactive Filter Bar (Aligned Right - Face 100% Unobstructed in Center) -->
+        <div class="projects-header-right">
+          <span style="font-size: 0.75rem; font-weight: 700; color: #7EA082; text-transform: uppercase; letter-spacing: 0.08em;">Filter Systems</span>
+          <div class="project-filter-bar">
+            <button type="button" class="filter-pill active" data-filter="all"><span>✨ All Systems (3)</span></button>
+            <button type="button" class="filter-pill" data-filter="agentic"><span>🤖 GovAgent MCP</span></button>
+            <button type="button" class="filter-pill" data-filter="microservices"><span>⚡ PitchCraft AI</span></button>
+            <button type="button" class="filter-pill" data-filter="rag"><span>🔒 DocuMind Legal</span></button>
+          </div>
+        </div>
       </div>
 
-      <div class="projects-grid projects-face-clear" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.6rem; margin-top: 2rem; max-width: 60%; margin-right: auto;">
+      <div class="projects-grid projects-grid-centered">
         <!-- Card 1: GovAgent MCP -->
-        <div class="what-card" style="position: relative; background: rgba(28, 12, 16, 0.6); border: 1px solid rgba(126, 54, 72, 0.4); backdrop-filter: blur(10px);">
+        <div class="what-card" data-category="agentic">
+          <div class="card-glass-sheen"></div>
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 6px;">
-            <span style="font-size: 0.75rem; font-weight: 700; background: rgba(126, 54, 72, 0.25); color: #C2687E; padding: 4px 10px; border-radius: 9999px; border: 1px solid rgba(126, 54, 72, 0.45);">Model Context Protocol</span>
+            <span style="font-size: 0.75rem; font-weight: 700; background: rgba(126, 54, 72, 0.25); color: #E890A0; padding: 4px 10px; border-radius: 9999px; border: 1px solid rgba(232, 144, 160, 0.45);">Model Context Protocol</span>
             <span style="font-size: 0.75rem; color: #7EA082; font-weight: 600;">✓ 24/24 Tests | 0% Privilege Escalation</span>
           </div>
           <h3 class="what-card-title">GovAgent MCP — Enterprise Governed Agentic AI Platform</h3>
@@ -540,7 +557,8 @@
         </div>
 
         <!-- Card 2: PitchCraft AI -->
-        <div class="what-card" style="position: relative; background: rgba(28, 12, 16, 0.6); border: 1px solid rgba(88, 103, 89, 0.4); backdrop-filter: blur(10px);">
+        <div class="what-card" data-category="microservices">
+          <div class="card-glass-sheen"></div>
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 6px;">
             <span style="font-size: 0.75rem; font-weight: 700; background: rgba(88, 103, 89, 0.25); color: #9DBAA1; padding: 4px 10px; border-radius: 9999px; border: 1px solid rgba(88, 103, 89, 0.45);">Distributed Microservices</span>
             <span style="font-size: 0.75rem; color: #7EA082; font-weight: 600;">✓ 15/15 Tests | 60 req/min Rate Limiting</span>
@@ -566,9 +584,10 @@
         </div>
 
         <!-- Card 3: DocuMind Legal Intelligence -->
-        <div class="what-card" style="position: relative; background: rgba(28, 12, 16, 0.6); border: 1px solid rgba(126, 54, 72, 0.4); backdrop-filter: blur(10px);">
+        <div class="what-card" data-category="rag">
+          <div class="card-glass-sheen"></div>
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 6px;">
-            <span style="font-size: 0.75rem; font-weight: 700; background: rgba(126, 54, 72, 0.25); color: #C2687E; padding: 4px 10px; border-radius: 9999px; border: 1px solid rgba(126, 54, 72, 0.45);">Privacy-Preserving RAG</span>
+            <span style="font-size: 0.75rem; font-weight: 700; background: rgba(126, 54, 72, 0.25); color: #E890A0; padding: 4px 10px; border-radius: 9999px; border: 1px solid rgba(232, 144, 160, 0.45);">Privacy-Preserving RAG</span>
             <span style="font-size: 0.75rem; color: #7EA082; font-weight: 600;">✓ 35% Latency Cut | Local Isolation</span>
           </div>
           <h3 class="what-card-title">DocuMind — Legal Document Intelligence System</h3>
@@ -748,7 +767,56 @@
     </a>
   </nav>
 
+  <!-- Floating Audio Sound FX Toggle -->
+  <button id="sound-toggle-btn" class="sound-toggle-btn" type="button" aria-label="Toggle Sound Effects" title="Toggle Joyful Sound Effects">
+    <span class="sound-dot" id="sound-indicator"></span>
+    <span id="sound-label">Sound FX: ON</span>
+  </button>
+
+  <!-- Interactive Dev HUD / Command Center Modal -->
+  <div id="dev-hud-modal" class="hud-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="hud-modal-title">
+    <div class="hud-panel">
+      <div class="hud-header">
+        <div id="hud-modal-title" class="hud-title">
+          <span>⚡ Ahmed's Command Hub</span>
+          <span class="hud-key-hint">ESC to close</span>
+        </div>
+        <button type="button" class="hud-close-btn" id="hud-close-btn" aria-label="Close Command Center">✕</button>
+      </div>
+      <div class="hud-action-list">
+        <a href="#projects" class="hud-action-item" data-action="nav">
+          <span>🚀 Explore Enterprise Projects</span>
+          <span class="hud-key-hint">#projects</span>
+        </a>
+        <a href="#skills" class="hud-action-item" data-action="nav">
+          <span>🛠️ Inspect Technical Stack &amp; Skills</span>
+          <span class="hud-key-hint">#skills</span>
+        </a>
+        <a href="#contact" class="hud-action-item" data-action="nav">
+          <span>📬 Send Direct Project Inquiry (+91)</span>
+          <span class="hud-key-hint">#contact</span>
+        </a>
+        <button type="button" class="hud-action-item" id="hud-trigger-confetti" style="text-align: left; width: 100%;">
+          <span>✨ Burst Joyful Particle Fireworks</span>
+          <span class="hud-key-hint">Sparks</span>
+        </button>
+        <button type="button" class="hud-action-item" id="hud-play-synth" style="text-align: left; width: 100%;">
+          <span>🎵 Play Ahmed's Synth Theme</span>
+          <span class="hud-key-hint">Web Audio</span>
+        </button>
+        <a href="Ahmed_Musthaffa_Full_Stack_AI_Systems_Resume.pdf" download class="hud-action-item">
+          <span>📄 Download Full Stack AI Resume PDF</span>
+          <span class="hud-key-hint">PDF</span>
+        </a>
+        <a href="Ahmed_Musthaffa_Agentic_AI_Backend_Python_Resume.pdf" download class="hud-action-item">
+          <span>🤖 Download Agentic AI Resume PDF</span>
+          <span class="hud-key-hint">PDF</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
   <script src="lenis.min.js"></script>
-  <script src="script.js?v=6.0"></script>
+  <script src="script.js?v=7.0"></script>
 </body>
 </html>
