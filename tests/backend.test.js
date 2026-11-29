@@ -461,3 +461,85 @@ test('19: Fail-Closed Protection on Admin Insecure Sample Tokens', async () => {
 
   await new Promise(resolve => server.close(resolve));
 });
+
+test('20: Cloudflare Turnstile Enforcement - Token Omission Bypass Prevention', async () => {
+  const config = require('../backend/config/env');
+  const originalEnv = config.nodeEnv;
+  const originalSecret = process.env.TURNSTILE_SECRET_KEY;
+
+  try {
+    config.nodeEnv = 'production';
+    process.env.TURNSTILE_SECRET_KEY = '0x4AAAAAAATestSecretKey';
+
+    const server = createProductionServer();
+    await new Promise(resolve => server.listen(0, resolve));
+    const port = server.address().port;
+
+    // Attempt contact submission in production without Turnstile token -> MUST FAIL (403)
+    const res = await fetch(`http://localhost:${port}/api/contact`, {
+      method: 'POST',
+      headers: { 
+        'Content-Type': 'application/json',
+        'X-Forwarded-For': '198.51.100.77'
+      },
+      body: JSON.stringify({
+        firstName: 'BotBypasser',
+        lastName: 'NoToken',
+        email: 'attacker@evil.com',
+        description: 'Trying to bypass Turnstile by omitting token entirely',
+        _timestamp: Date.now() - 5000
+      })
+    });
+
+    assert.strictEqual(res.status, 403, 'Missing Turnstile token in production must be rejected with 403');
+    const body = await res.json();
+    assert.strictEqual(body.success, false);
+    assert.ok(body.error.toLowerCase().includes('verification') || body.error.toLowerCase().includes('token'));
+
+    await new Promise(resolve => server.close(resolve));
+  } finally {
+    config.nodeEnv = originalEnv;
+    process.env.TURNSTILE_SECRET_KEY = originalSecret;
+  }
+});
+
+test('21: CRLF Injection & Single-Line Input Sanitization', () => {
+  const dirtyFirstName = 'Ahmed\r\nBcc: evil@spam.com\r\nSubject: Injected';
+  const clean = security.sanitizeSingleLineInput(dirtyFirstName);
+  assert.ok(!clean.includes('\r'), 'CR must be stripped from single-line fields');
+  assert.ok(!clean.includes('\n'), 'LF must be stripped from single-line fields');
+  assert.ok(!clean.includes('Bcc:'), 'Header injection substrings must be sanitized');
+
+  const dirtyPhone = '+91 98765 43210\r\nInjection';
+  const cleanPhone = security.sanitizeSingleLineInput(dirtyPhone);
+  assert.ok(!cleanPhone.includes('\r') && !cleanPhone.includes('\n'));
+});
+
+test('22: Prototype Pollution Defense in Body Parsing', async () => {
+  const maliciousJson = '{"firstName":"Ahmed","email":"ahmed@test.com","__proto__":{"polluted":true},"description":"Valid test description here"}';
+  const { readJsonBody } = security;
+  const { Readable } = require('stream');
+
+  const stream = Readable.from([Buffer.from(maliciousJson)]);
+  const parsed = await readJsonBody(stream);
+
+  assert.strictEqual(Object.prototype.polluted, undefined, 'Prototype must not be polluted');
+  assert.strictEqual(parsed.__proto__, Object.prototype);
+});
+
+test('23: Serverless API Strict Path Routing vs Query Injection', async () => {
+  const apiHandler = require('../api/index');
+  const { createServer } = require('http');
+
+  const server = createServer((req, res) => apiHandler(req, res));
+  await new Promise(resolve => server.listen(0, resolve));
+  const port = server.address().port;
+
+  // Request to /api/health with a misleading query param referencing another endpoint
+  const res = await fetch(`http://localhost:${port}/api/health?route=/api/contact`);
+  assert.strictEqual(res.status, 200);
+  const data = await res.json();
+  assert.strictEqual(data.status, 'healthy', 'Query parameter must not hijack route resolution');
+
+  await new Promise(resolve => server.close(resolve));
+});

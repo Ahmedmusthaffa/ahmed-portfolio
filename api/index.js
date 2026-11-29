@@ -17,27 +17,30 @@ module.exports = async (req, res) => {
                    req.socket.remoteAddress || 
                    '127.0.0.1';
 
-  if (req.url === '/linkedin' || req.url === '/linkedin/') {
+  const parsedUrl = new URL(req.url, 'http://localhost');
+  const pathname = parsedUrl.pathname;
+
+  if (pathname === '/linkedin' || pathname === '/linkedin/') {
     res.statusCode = 302;
     res.setHeader('Location', 'https://www.linkedin.com/in/ahmed-musthaffa-58956a371?trk=public_profile_browserview');
     return res.end();
   }
 
-  if (req.url === '/github' || req.url === '/github/') {
+  if (pathname === '/github' || pathname === '/github/') {
     res.statusCode = 302;
     res.setHeader('Location', 'https://github.com/Ahmedmusthaffa');
     return res.end();
   }
 
-  if (req.url.includes('/api/health')) {
+  if (pathname === '/api/health') {
     return handleHealthCheck(req, res);
   }
 
-  if (req.url.includes('/api/contact')) {
+  if (pathname.startsWith('/api/contact')) {
     return handleContactRoutes(req, res, clientIp);
   }
 
-  if (req.url.includes('/api/analytics')) {
+  if (pathname.startsWith('/api/analytics')) {
     return handleAnalyticsRoutes(req, res);
   }
 

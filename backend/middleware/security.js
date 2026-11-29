@@ -133,6 +133,15 @@ function sanitizeInput(str) {
     .trim();
 }
 
+function sanitizeSingleLineInput(str) {
+  if (typeof str !== 'string') return '';
+  return sanitizeInput(str)
+    .replace(/[\r\n\t]/g, ' ')
+    .replace(/(?:bcc|cc|to|subject):/gi, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 function validateEmail(email) {
   if (!email || typeof email !== 'string') return false;
   const trimmed = email.trim();
@@ -179,8 +188,20 @@ function readJsonBody(req, maxBytes = config.maxBodyBytes) {
     function onEnd() {
       if (aborted) return;
       try {
-        const parsed = JSON.parse(body || '{}');
-        resolve(parsed);
+        const raw = JSON.parse(body || '{}');
+        if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) {
+          resolve(raw);
+          return;
+        }
+        // Strict Prototype Pollution Shield
+        const clean = Object.create(Object.prototype);
+        for (const key of Object.keys(raw)) {
+          if (key === '__proto__' || key === 'constructor' || key === 'prototype') {
+            continue;
+          }
+          clean[key] = raw[key];
+        }
+        resolve(clean);
       } catch (e) {
         const err = new Error('Invalid JSON format');
         err.statusCode = 400;
@@ -200,6 +221,7 @@ module.exports = {
   applySecurityHeaders,
   checkRateLimit,
   sanitizeInput,
+  sanitizeSingleLineInput,
   validateEmail,
   timingSafeCompare,
   readJsonBody

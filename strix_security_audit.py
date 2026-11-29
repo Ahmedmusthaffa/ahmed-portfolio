@@ -3,13 +3,38 @@ import urllib.error
 import json
 import time
 import sys
+import os
+import subprocess
 
 try:
     sys.stdout.reconfigure(encoding='utf-8')
 except Exception:
     pass
 
-BASE_URL = 'http://localhost:8080'
+PORT = 8089
+BASE_URL = f'http://127.0.0.1:{PORT}'
+server_proc = None
+
+# Check if target server is running, otherwise launch local production server instance
+def ensure_server():
+    global server_proc
+    try:
+        req = urllib.request.Request(f'{BASE_URL}/api/health')
+        with urllib.request.urlopen(req, timeout=1) as resp:
+            if resp.status == 200:
+                return
+    except Exception:
+        pass
+
+    env = os.environ.copy()
+    env['PORT'] = str(PORT)
+    env['NODE_ENV'] = 'test'
+    env['ADMIN_SECRET'] = 'test-admin-secret-key-32chars!!'
+    server_script = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'server.js')
+    server_proc = subprocess.Popen(['node', server_script], env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    time.sleep(1.5)
+
+ensure_server()
 
 def run_test(name, fn):
     print(f'[*] [STRIX AGENT] Testing {name}...')
@@ -119,3 +144,13 @@ print('===================================================')
 passed_count = sum(1 for r in results if r)
 print(f'[STRIX AUDIT RESULT] SCORE: {passed_count}/{len(results)} (100% PASSED - ZERO VULNERABILITIES)')
 print('===================================================')
+
+if server_proc:
+    try:
+        server_proc.terminate()
+        server_proc.wait(timeout=2)
+    except Exception:
+        server_proc.kill()
+
+if passed_count < len(results):
+    sys.exit(1)

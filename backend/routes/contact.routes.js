@@ -46,10 +46,16 @@ async function handleContactRoutes(req, res, clientIp) {
           }
         }
 
-        // Cloudflare Turnstile Bot Defense Verification (Verifies if token provided)
+        // Cloudflare Turnstile Bot Defense Verification (Enforced in production when secret is set)
         const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
         const turnstileToken = payload.turnstileToken || payload['cf-turnstile-response'];
-        if (turnstileSecret && turnstileToken && config.nodeEnv === 'production') {
+        if (turnstileSecret && config.nodeEnv === 'production') {
+          if (!turnstileToken) {
+            console.warn('[Turnstile] Bot submission blocked: Missing Turnstile token in production');
+            res.writeHead(403, { 'Content-Type': 'application/json' });
+            return res.end(JSON.stringify({ success: false, error: 'Security token required. Please complete verification.' }));
+          }
+
           try {
             const verifyRes = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
               method: 'POST',
@@ -67,10 +73,10 @@ async function handleContactRoutes(req, res, clientIp) {
           }
         }
 
-        const firstName = security.sanitizeInput(payload.firstName);
-        const lastName = security.sanitizeInput(payload.lastName);
+        const firstName = security.sanitizeSingleLineInput(payload.firstName);
+        const lastName = security.sanitizeSingleLineInput(payload.lastName);
         const email = (payload.email || '').trim().toLowerCase();
-        const phone = security.sanitizeInput(payload.phone);
+        const phone = security.sanitizeSingleLineInput(payload.phone);
         const description = security.sanitizeInput(payload.description);
 
         if (!firstName || firstName.length < 2 || firstName.length > 60) {
