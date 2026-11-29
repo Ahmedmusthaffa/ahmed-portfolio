@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node server.js",
     "test": "node --test tests/backend.test.js",
+    "contrast": "node tests/run-contrast-tester.js",
     "audit": "python strix_security_audit.py"
   },
   "keywords": ["portfolio", "full-stack", "developer", "nodejs"],

@@ -1283,7 +1283,7 @@ body {
 }
 
 .form-input::placeholder, .form-textarea::placeholder {
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.65);
   font-weight: 400;
   text-shadow: none;
 }
