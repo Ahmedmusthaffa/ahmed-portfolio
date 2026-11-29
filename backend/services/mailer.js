@@ -95,7 +95,7 @@ class MailerService {
           <tr><td style="padding: 8px; color: #B2C5B5;">Phone:</td><td style="padding: 8px; color: #fff;">${submission.phone || 'N/A'}</td></tr>
           <tr><td style="padding: 8px; color: #B2C5B5;">Date:</td><td style="padding: 8px; color: #fff;">${new Date().toUTCString()}</td></tr>
         </table>
-        <div style="background: rgba(42, 16, 22, 0.85); padding: 16px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #E890A0;">
+        <div style="background: rgba(42, 16, 22, 0.85); padding: 16px; border-radius: 8px; margin: 20px 0; border: 1px solid rgba(232, 144, 160, 0.35);">
           <p style="margin: 0; color: #ffffff; line-height: 1.6;">${submission.description}</p>
         </div>
         <a href="mailto:${submission.email}?subject=Re:%20Your%20Project%20Inquiry%20-%20Ahmed" style="display: inline-block; background: #E890A0; color: #1C0C11; padding: 12px 24px; border-radius: 6px; text-decoration: none; font-weight: 700; margin-top: 16px;">Reply to Client</a>

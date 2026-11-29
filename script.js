@@ -539,7 +539,7 @@
         if (successMsg) {
           successMsg.style.display = 'block';
           successMsg.innerHTML = `
-            <div style="background: rgba(204, 255, 0, 0.08); border: 1.5px solid #ccff00; padding: 1.2rem; border-radius: 10px; margin-top: 1.2rem; text-align: center;">
+            <div style="background: rgba(107, 53, 67, 0.25); border: 1.5px solid #E890A0; padding: 1.2rem; border-radius: 10px; margin-top: 1.2rem; text-align: center;">
               <p style="color: #ffffff; font-weight: 700; font-size: 1rem; margin-bottom: 0.4rem;">✓ Thank you!</p>
               <p style="color: rgba(255, 255, 255, 0.75); font-size: 0.85rem;">Your message has been received.</p>
             </div>

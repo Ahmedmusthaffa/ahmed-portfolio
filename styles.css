@@ -185,7 +185,7 @@ body {
   color: #0c140e;
   border-color: #7EA082;
   transform: translateY(-2px);
-  box-shadow: 0 0 16px rgba(126, 160, 130, 0.5);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
 }
 
 .round-code-badge {
@@ -201,7 +201,7 @@ body {
   font-family: monospace, var(--font-primary);
   font-size: 1.05rem;
   font-weight: 800;
-  box-shadow: 0 0 20px rgba(126, 160, 130, 0.5), 0 4px 12px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
   transition: transform 0.15s ease-out, box-shadow 0.25s ease, background-color 0.25s ease;
   cursor: pointer;
   user-select: none;
@@ -246,7 +246,7 @@ body {
 
 .round-code-badge.morphing {
   transform: scale(1.16) rotate(12deg);
-  box-shadow: 0 0 35px rgba(126, 160, 130, 0.95), 0 0 60px rgba(126, 160, 130, 0.5);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
 }
 
 .spark-particle {
@@ -256,7 +256,7 @@ body {
   background: #7EA082;
   border-radius: 50%;
   pointer-events: none;
-  box-shadow: 0 0 8px #7EA082;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
   z-index: 25;
   animation: sparkAnim 0.7s cubic-bezier(0.25, 1, 0.5, 1) forwards;
 }
@@ -285,7 +285,7 @@ body {
   letter-spacing: 0.04em;
   padding: 0.35rem 0.8rem;
   border-radius: 20px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.8), 0 0 12px rgba(126, 160, 130, 0.2);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.85);
   opacity: 0;
   transform: translateY(-6px) scale(0.92);
   transition: opacity 0.25s ease, transform 0.25s ease;
@@ -336,7 +336,7 @@ body {
   background: var(--color-accent);
   color: #ffffff;
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(255, 77, 41, 0.5);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
 }
 
 .btn-touch:hover .arrow-circle {
@@ -539,7 +539,7 @@ body {
   justify-content: center;
   color: #7EA082;
   background: rgba(126, 160, 130, 0.08);
-  box-shadow: 0 0 14px rgba(126, 160, 130, 0.25);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
   margin-bottom: 0.2rem;
 }
 
@@ -952,55 +952,56 @@ body {
 .badge-red {
   border: 2.5px solid #ff4d4d;
   color: #ff6b6b;
-  box-shadow: 0 0 14px rgba(255, 77, 77, 0.4);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
 }
 
 .badge-blue {
   border: 2.5px solid #3399ff;
   color: #5cb3ff;
-  box-shadow: 0 0 14px rgba(51, 153, 255, 0.4);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
 }
 
-.badge-yellow {
+.badge-yellow,
+.badge-plum {
   border: 2.5px solid #E890A0;
   color: #E890A0;
-  box-shadow: 0 0 14px rgba(232, 144, 160, 0.4);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
 }
 
 .badge-green {
   border: 2.5px solid #33cc66;
   color: #5cd685;
-  box-shadow: 0 0 14px rgba(51, 204, 102, 0.4);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
 }
 
 .badge-cyan {
   border: 2.5px solid #00d8ff;
   color: #33e0ff;
-  box-shadow: 0 0 14px rgba(0, 216, 255, 0.4);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
 }
 
 .badge-orange {
   border: 2.5px solid #ff7700;
   color: #ff9933;
-  box-shadow: 0 0 14px rgba(255, 119, 0, 0.4);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
 }
 
 .badge-gold {
   border: 2.5px solid #DEA295;
   color: #DEA295;
-  box-shadow: 0 0 14px rgba(222, 162, 149, 0.4);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
 }
 
 .badge-white {
   border: 2.5px solid #ffffff;
   color: #ffffff;
-  box-shadow: 0 0 14px rgba(255, 255, 255, 0.4);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
 }
 
 .badge-sky {
   border: 2.5px solid #33aaff;
   color: #70c4ff;
-  box-shadow: 0 0 14px rgba(51, 170, 255, 0.4);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
 }
 
 .skill-name-label {
@@ -1288,7 +1289,7 @@ body {
 .form-input:focus, .form-textarea:focus {
   border-color: #7EA082;
   background: rgba(0, 0, 0, 0.6);
-  box-shadow: 0 0 14px rgba(126, 160, 130, 0.35);
+  box-shadow: 0 0 0 3px rgba(126, 160, 130, 0.25);
 }
 
 .form-input::placeholder, .form-textarea::placeholder {
@@ -1992,7 +1993,7 @@ body {
   height: 8px;
   border-radius: 50%;
   background: #7EA082;
-  box-shadow: 0 0 8px #7EA082;
+  box-shadow: 0 0 0 2px rgba(126, 160, 130, 0.35);
 }
 
 .sound-dot.muted {
@@ -2045,7 +2046,7 @@ body {
 .hud-panel {
   background: rgba(28, 12, 17, 0.95);
   border: 1.5px solid rgba(232, 144, 160, 0.4);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(107, 53, 67, 0.4);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
   border-radius: 20px;
   width: 100%;
   max-width: 580px;
